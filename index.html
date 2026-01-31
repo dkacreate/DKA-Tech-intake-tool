@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DKA Tech Project Intake</title>
+  <meta name="description" content="Project intake voor webdesign, branding en hosting door DKA Tech." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>DKA Tech Project Intake</h1>
+      <p>Snelle intake → heldere scope → design dat indruk maakt & performance die wint.</p>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Intake</h2>
+
+      <form id="intakeForm">
+        <fieldset>
+          <legend>Contact & organisatie</legend>
+
+          <div class="row">
+            <label>
+              Naam
+              <input name="clientName" type="text" required placeholder="Voornaam Achternaam" />
+            </label>
+
+            <label>
+              Bedrijf
+              <input name="company" type="text" placeholder="Bedrijfsnaam" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Email
+              <input name="email" type="email" required placeholder="naam@mail.com" />
+            </label>
+
+            <label>
+              Telefoon (optioneel)
+              <input name="phone" type="tel" placeholder="+31 6 ..." />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Branche
+              <input name="industry" type="text" placeholder="Bijv. horeca, zorg, coaching, e-commerce..." />
+            </label>
+
+            <label>
+              Beslisser aanwezig?
+              <select name="decisionMaker">
+                <option value="yes">Ja</option>
+                <option value="no">Nee</option>
+                <option value="unknown">Weet ik niet</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Doel & succescriteria</legend>
+
+          <label>
+            Wat is het doel van de website/app?
+            <textarea name="goal" rows="3" required placeholder="Bijv. meer leads, beter imago, online afspraken, sales..."></textarea>
+          </label>
+
+          <div class="row">
+            <label>
+              Primair doel (kies 1)
+              <select name="primaryGoal">
+                <option value="leads">Meer leads / aanvragen</option>
+                <option value="sales">Meer sales / omzet</option>
+                <option value="branding">Sterker merk / uitstraling</option>
+                <option value="info">Informatie / vertrouwen</option>
+                <option value="recruitment">Recruitment</option>
+              </select>
+            </label>
+
+            <label>
+              KPI (optioneel)
+              <input name="kpi" type="text" placeholder="Bijv. 30 aanvragen/maand, 2% conversie..." />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Projectscope</legend>
+
+          <div class="row">
+            <label>
+              Type project
+              <select name="projectType">
+                <option value="website">Website (meest gekozen)</option>
+                <option value="landing">Landing page</option>
+                <option value="webapp">Webapp / dashboard</option>
+                <option value="redesign">Redesign / rebrand</option>
+              </select>
+            </label>
+
+            <label>
+              Aantal pagina’s (schatting)
+              <input name="pages" type="number" min="1" value="5" />
+            </label>
+          </div>
+
+          <label>
+            Belangrijkste features
+            <div class="checks">
+              <label><input type="checkbox" name="features" value="contactform" /> Contactformulier</label>
+              <label><input type="checkbox" name="features" value="cms" /> CMS (content beheren)</label>
+              <label><input type="checkbox" name="features" value="seo" /> SEO basis (technisch + content hints)</label>
+              <label><input type="checkbox" name="features" value="booking" /> Afspraak/booking</label>
+              <label><input type="checkbox" name="features" value="payments" /> Betalingen</label>
+              <label><input type="checkbox" name="features" value="multilang" /> Meertalig</label>
+              <label><input type="checkbox" name="features" value="login" /> Login/rollen</label>
+              <label><input type="checkbox" name="features" value="integrations" /> Integraties (CRM/Email/etc.)</label>
+              <label><input type="checkbox" name="features" value="analytics" /> Analytics/Tracking</label>
+              <label><input type="checkbox" name="features" value="performance" /> Extra performance focus</label>
+            </div>
+          </label>
+
+          <div class="row">
+            <label>
+              Scope duidelijk?
+              <select name="scopeClarity">
+                <option value="clear">Ja, we weten precies wat we willen</option>
+                <option value="somewhat">Ongeveer, details komen later</option>
+                <option value="vague">Nee, we willen samen ontdekken</option>
+              </select>
+            </label>
+
+            <label>
+              Goedkeuringsproces
+              <select name="approval">
+                <option value="fast">Snel (1 persoon, korte lijnen)</option>
+                <option value="normal">Normaal (2–3 betrokkenen)</option>
+                <option value="slow">Langzaam (veel stakeholders)</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Design, content & merk</legend>
+
+          <div class="row">
+            <label>
+              Content (teksten/beelden) beschikbaar?
+              <select name="contentReady">
+                <option value="yes">Ja, klaar</option>
+                <option value="partial">Deels</option>
+                <option value="no">Nee</option>
+              </select>
+            </label>
+
+            <label>
+              Brand guide / huisstijl beschikbaar?
+              <select name="brandReady">
+                <option value="yes">Ja</option>
+                <option value="no">Nee</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Voorbeeldsites (links) die jullie mooi vinden
+            <textarea name="examples" rows="2" placeholder="Plak 1–3 links"></textarea>
+          </label>
+
+          <label>
+            Concurrenten / vergelijkbare bedrijven (optioneel)
+            <textarea name="competitors" rows="2" placeholder="Plak 1–3 links of namen"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Hosting, domein & onderhoud</legend>
+
+          <div class="row">
+            <label>
+              Heb je al een domein?
+              <select name="domainReady">
+                <option value="yes">Ja</option>
+                <option value="no">Nee</option>
+                <option value="unknown">Weet ik niet</option>
+              </select>
+            </label>
+
+            <label>
+              Onderhoud/hosting gewenst?
+              <select name="maintenance">
+                <option value="basic">Ja, managed hosting + onderhoud</option>
+                <option value="none">Nee</option>
+                <option value="full">Ja, full (doorontwikkeling + support)</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Huidige website (optioneel)
+            <input name="currentSite" type="url" placeholder="https://..." />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Planning & budget</legend>
+
+          <div class="row">
+            <label>
+              Deadline (optioneel)
+              <input name="deadline" type="date" />
+            </label>
+
+            <label>
+              Budget indicatie
+              <select name="budget">
+                <option value="500-1500">€500 – €1500</option>
+                <option value="1500-4000">€1500 – €4000</option>
+                <option value="gt4000">&gt; €4000</option>
+                <option value="lt500">&lt; €500</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Urgentie
+            <select name="urgency">
+              <option value="normal">Normaal</option>
+              <option value="soon">Snel (binnen 2–4 weken)</option>
+              <option value="asap">ASAP (≤ 2 weken)</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Genereer DKATech summary</button>
+          <button type="button" id="btnReset" class="btn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card">
+      <h2>Resultaat</h2>
+
+      <div class="risk">
+        <div class="risk__label">Scope & delivery risico</div>
+        <div class="risk__meter">
+          <div id="riskBar" class="risk__bar" style="width:0%"></div>
+        </div>
+        <div class="risk__meta">
+          <span id="riskScore">0</span>/100 • <span id="riskLevel">—</span>
+        </div>
+        <ul id="riskReasons" class="risk__reasons"></ul>
+      </div>
+
+      <h3>Aanbevolen traject</h3>
+      <textarea id="recommendation" rows="4" readonly placeholder="Na submit verschijnt hier een advies..."></textarea>
+
+      <h3>Project summary (copy-ready)</h3>
+      <textarea id="summary" rows="12" readonly placeholder="Na submit komt hier je summary..."></textarea>
+
+      <div class="actions">
+        <button type="button" id="btnCopy" class="btn primary">Copy</button>
+        <button type="button" id="btnDownloadJson" class="btn">Download JSON</button>
+      </div>
+
+      <div class="hint">
+        Dit is bedoeld als intake-bevestiging + basis voor offerte & planning.
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Frontend-only • GitHub Pages • Data blijft lokaal in je browser</small>
+    </div>
+  </footer>
+</body>
+</html>

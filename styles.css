@@ -1,0 +1,364 @@
+/* =========================================================
+   DKA Tech – Intake Tool UI
+   Professional, restrained, agency-style
+   Replace your styles.css with this file
+   ========================================================= */
+
+/* ---------- Design tokens ---------- */
+:root{
+  --bg: #0b0f14;              /* deep slate */
+  --panel: #0f1620;           /* card background */
+  --panel-2: #0c131c;         /* subtle inset */
+  --border: rgba(255,255,255,0.10);
+  --border-2: rgba(255,255,255,0.14);
+
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.62);
+  --muted-2: rgba(255,255,255,0.46);
+
+  --primary: #6d5efc;         /* DKATech-ish purple (adjust to your brand) */
+  --primary-2: #5b4df0;
+  --primary-soft: rgba(109,94,252,0.22);
+
+  --good: #22c55e;
+  --warn: #f59e0b;
+  --bad:  #ef4444;
+
+  --radius: 16px;
+  --radius-sm: 12px;
+
+  --shadow: 0 18px 48px rgba(0,0,0,0.40);
+  --shadow-soft: 0 10px 26px rgba(0,0,0,0.30);
+
+  --ring: 0 0 0 3px var(--primary-soft);
+
+  --gap: 16px;
+}
+
+/* ---------- Base ---------- */
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* a very subtle “studio” background texture */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(800px 520px at 12% 0%, rgba(109,94,252,0.10), transparent 60%),
+    radial-gradient(760px 540px at 92% 18%, rgba(34,197,94,0.06), transparent 55%),
+    linear-gradient(180deg, rgba(255,255,255,0.02), transparent 25%);
+  opacity: 1;
+}
+
+.container{
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ---------- Header ---------- */
+.header{
+  padding: 30px 0 14px;
+}
+.header h1{
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+.header p{
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+/* ---------- Layout ---------- */
+.grid{
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--gap);
+  padding: 12px 0 28px;
+}
+@media (max-width: 980px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+/* ---------- Card ---------- */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 2px);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  position: relative;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events:none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.card h2{
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.card h3{
+  margin: 14px 0 8px;
+  font-size: 0.97rem;
+  color: rgba(255,255,255,0.86);
+}
+
+/* ---------- Form blocks ---------- */
+form fieldset{
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,0.16);
+}
+
+legend{
+  padding: 0 8px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+label{
+  display: block;
+  margin-top: 10px;
+  font-weight: 650;
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.86);
+}
+
+label > input,
+label > select,
+label > textarea{
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(10,12,18,0.70);
+  color: var(--text);
+  outline: none;
+  transition: border-color .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+label > textarea{
+  resize: vertical;
+  min-height: 86px;
+}
+
+label > input::placeholder,
+label > textarea::placeholder{
+  color: rgba(255,255,255,0.42);
+}
+
+label > input:focus,
+label > select:focus,
+label > textarea:focus{
+  border-color: rgba(109,94,252,0.55);
+  box-shadow: var(--ring);
+  background: rgba(10,12,18,0.82);
+}
+
+.row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 560px){
+  .row{ grid-template-columns: 1fr; }
+}
+
+/* ---------- Check grid ---------- */
+.checks{
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(10,12,18,0.48);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 560px){
+  .checks{ grid-template-columns: 1fr; }
+}
+
+.checks label{
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.90rem;
+  color: rgba(255,255,255,0.85);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checks input{
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+/* ---------- Actions & buttons ---------- */
+.actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn{
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.90);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 750;
+  font-size: 0.92rem;
+  transition: transform .10s ease, filter .12s ease, border-color .12s ease, background .12s ease;
+}
+
+.btn:hover{
+  filter: brightness(1.05);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.btn:active{
+  transform: translateY(1px);
+}
+
+.btn.primary{
+  background: linear-gradient(135deg, rgba(109,94,252,0.95), rgba(91,77,240,0.78));
+  border-color: rgba(109,94,252,0.40);
+}
+
+.btn.primary:hover{
+  border-color: rgba(109,94,252,0.62);
+}
+
+/* ---------- Result panels ---------- */
+.risk{
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(10,12,18,0.40);
+  box-shadow: var(--shadow-soft);
+}
+
+.risk__label{
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+}
+
+.risk__meter{
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+.risk__bar{
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--good);
+  transition: width .20s ease;
+}
+
+.risk__meta{
+  margin-top: 8px;
+  color: rgba(255,255,255,0.70);
+  font-weight: 750;
+  font-size: 0.90rem;
+}
+
+.risk__reasons{
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: rgba(255,255,255,0.62);
+  font-size: 0.92rem;
+}
+
+.risk__reasons li{ margin: 6px 0; }
+
+/* textareas on right column */
+#recommendation,
+#summary{
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(10,12,18,0.55);
+  color: rgba(255,255,255,0.88);
+  outline: none;
+  transition: border-color .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+#recommendation:focus,
+#summary:focus{
+  border-color: rgba(109,94,252,0.55);
+  box-shadow: var(--ring);
+  background: rgba(10,12,18,0.72);
+}
+
+.hint{
+  margin-top: 10px;
+  color: rgba(255,255,255,0.60);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+/* ---------- Footer ---------- */
+.footer{
+  padding: 10px 0 26px;
+  color: rgba(255,255,255,0.56);
+}
+.footer small{ font-size: 0.9rem; }
+
+/* ---------- Nice details (subtle) ---------- */
+input[type="date"]{
+  color-scheme: dark;
+}
+
+/* better selection */
+::selection{
+  background: rgba(109,94,252,0.35);
+}
+
+/* accessible focus for buttons */
+.btn:focus{
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* optional: make the aside column stick a little on desktop */
+@media (min-width: 981px){
+  aside.card{
+    position: sticky;
+    top: 14px;
+    align-self: start;
+  }
+}
